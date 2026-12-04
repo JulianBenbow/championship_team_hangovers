@@ -80,6 +80,19 @@ body {
   user-select: none;
 }
 
+/* Responsive graphics */
+
+.slide picture {
+  display: block;
+  width: 100%;
+}
+
+.slide picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Navigation controls */
 
 .controls {
@@ -359,8 +372,12 @@ const reducedMotion = window.matchMedia(
 
 teams.forEach(([name, file], index) => {
 
+  /* Create slide */
+
   const slide = document.createElement("div");
   slide.className = "slide";
+
+  /* Desktop graphic */
 
   const img = document.createElement("img");
 
@@ -372,8 +389,29 @@ teams.forEach(([name, file], index) => {
   img.width = 1200;
   img.height = 800;
 
-  slide.appendChild(img);
+  /* Create responsive picture element */
+
+  const picture = document.createElement("picture");
+
+  /* Mobile graphic */
+
+  const mobileSource = document.createElement("source");
+
+  mobileSource.media = "(max-width: 600px)";
+  mobileSource.srcset = "mobile/" + file;
+
+  mobileSource.width = 600;
+  mobileSource.height = 1000;
+
+  /* Assemble responsive slide */
+
+  picture.appendChild(mobileSource);
+  picture.appendChild(img);
+
+  slide.appendChild(picture);
   viewport.appendChild(slide);
+
+  /* Create dropdown option */
 
   const option = document.createElement("option");
 
